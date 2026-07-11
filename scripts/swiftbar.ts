@@ -16,8 +16,9 @@ if (minRemaining < 20) color = "red";
 else if (minRemaining < 50) color = "orange";
 
 const hasError = report.accounts.some((a) => a.status !== "ok" && a.status !== "partial");
-const titleIcon = hasError ? "⚠️" : "⏱";
-console.log(`${titleIcon} ${minRemaining.toFixed(0)}% | color=${color} dropdown=false`);
+const titleIcon = hasError ? "⚠️" : "";
+const title = `${titleIcon}${minRemaining.toFixed(0)}%`.trim();
+console.log(`${title} | dropdown=false`);
 console.log("---");
 
 for (const account of report.accounts) {
