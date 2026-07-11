@@ -4,6 +4,6 @@
 # Set AGENT_USAGE_MATRIX_DIR to point at this repository if it is not in the default location.
 set -euo pipefail
 
-REPO_DIR="${AGENT_USAGE_MATRIX_DIR:-$HOME/Downloads/agent-usage-matrix}"
+REPO_DIR="${AGENT_USAGE_MATRIX_DIR:-/Users/antonio/Documents/PROYECTOS/agent-usage-matrix}"
 cd "$REPO_DIR"
 exec bun scripts/swiftbar.ts

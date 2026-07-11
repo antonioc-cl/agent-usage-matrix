@@ -62,6 +62,7 @@ cp config.example.json config.local.json
 This project is already a Git repository. To push it to a remote host (GitHub, GitLab, etc.), create a remote and push:
 
 ```bash
+cd /Users/antonio/Documents/PROYECTOS/agent-usage-matrix
 git remote add origin <your-repo-url>
 git branch -M main
 git push -u origin main
@@ -227,10 +228,10 @@ You can show the lowest remaining usage percentage in the macOS menu bar with [S
 1. Install SwiftBar and grant it the necessary permissions.
 2. Copy the plugin into the SwiftBar plugins folder:
    ```bash
-   cp scripts/agent-usage-matrix.60s.sh "$HOME/Documents/SwiftBar/"
+   cp /Users/antonio/Documents/PROYECTOS/agent-usage-matrix/scripts/agent-usage-matrix.60s.sh "$HOME/Documents/SwiftBar/"
    chmod +x "$HOME/Documents/SwiftBar/agent-usage-matrix.60s.sh"
    ```
-3. If the repo is not at `~/Downloads/agent-usage-matrix`, set the environment variable:
+3. If the repo is not at `/Users/antonio/Documents/PROYECTOS/agent-usage-matrix`, set the environment variable:
    ```bash
    # In SwiftBar preferences, or edit the top of the plugin file
    AGENT_USAGE_MATRIX_DIR=/path/to/agent-usage-matrix
@@ -238,6 +239,26 @@ You can show the lowest remaining usage percentage in the macOS menu bar with [S
 4. SwiftBar will refresh the menu bar item every 60 seconds.
 
 The menu bar shows the lowest remaining percentage across all session/weekly windows. Click it to see every account with its session and weekly remaining usage.
+
+### Make this project public
+
+To publish this repository on GitHub (or any Git host), create a new public repository and push:
+
+```bash
+cd /Users/antonio/Documents/PROYECTOS/agent-usage-matrix
+git branch -M main
+git remote add origin https://github.com/<your-username>/agent-usage-matrix.git
+git push -u origin main
+```
+
+Before making it public, double-check that no secrets are tracked:
+
+```bash
+git ls-files | grep -E '\.env$|config\.local\.json$|\.private-evidence/'
+git grep -E 'sk-[a-zA-Z0-9_-]{20,}|Bearer [a-zA-Z0-9._-]{20,}'
+```
+
+Both commands should print nothing. If anything appears, remove it before pushing.
 
 ## Local-agent validation handoff
 
