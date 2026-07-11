@@ -57,6 +57,34 @@ cp config.example.json config.local.json
 
 `config.local.json`, `.env`, and `.private-evidence/` are ignored by Git.
 
+## Save as a Git repository
+
+This project is already a Git repository. To push it to a remote host (GitHub, GitLab, etc.), create a remote and push:
+
+```bash
+git remote add origin <your-repo-url>
+git branch -M main
+git push -u origin main
+```
+
+Before pushing, verify that no credentials are tracked:
+
+```bash
+git ls-files | grep -E '\.env$|config\.local\.json$|\.private-evidence/'
+# should print nothing
+git grep -E 'sk-[a-zA-Z0-9_-]{20,}|Bearer [a-zA-Z0-9._-]{20,}'
+# should print nothing
+```
+
+The following files are intentionally ignored by Git and must never be committed:
+
+- `.env` — Z.ai API keys and other environment secrets
+- `config.local.json` — your local account paths and settings
+- `.private-evidence/` — live payloads, screenshots, and raw diagnostics
+- `node_modules/` and `*.log` — build artifacts and logs
+
+If you ever accidentally commit a secret, rotate the credential immediately and remove the file from Git history.
+
 ## Configure multiple Codex accounts
 
 Create one Codex home per account:
