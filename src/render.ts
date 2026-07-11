@@ -5,8 +5,16 @@ function pct(window: UsageWindow | undefined): string {
   return `${window.remainingPercent.toFixed(1)}% left`;
 }
 
+function formatDate(iso: string): string {
+  const d = new Date(iso);
+  const day = d.getDate().toString().padStart(2, "0");
+  const month = (d.getMonth() + 1).toString().padStart(2, "0");
+  const year = d.getFullYear();
+  return `${day}/${month}/${year}`;
+}
+
 function reset(window: UsageWindow | undefined): string {
-  return window?.resetsAt ? new Date(window.resetsAt).toLocaleString() : "—";
+  return window?.resetsAt ? formatDate(window.resetsAt) : "—";
 }
 
 function findWindow(result: UsageResult, matcher: RegExp): UsageWindow | undefined {
