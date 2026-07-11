@@ -59,12 +59,12 @@ cp config.example.json config.local.json
 
 ## Save as a Git repository
 
-This project is already a Git repository. To push it to a remote host (GitHub, GitLab, etc.), create a remote and push:
+This project is already a Git repository and is published at **https://github.com/antonioc-cl/agent-usage-matrix**. To push it to a different remote host or under a different account, create a remote and push:
 
 ```bash
 cd /Users/antonio/Documents/PROYECTOS/agent-usage-matrix
-git remote add origin <your-repo-url>
 git branch -M main
+git remote add origin https://github.com/<your-username>/agent-usage-matrix.git
 git push -u origin main
 ```
 
