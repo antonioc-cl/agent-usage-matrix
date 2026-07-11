@@ -1,0 +1,45 @@
+{
+  "accounts": [
+    {
+      "id": "codex-personal",
+      "label": "Codex Personal",
+      "provider": "codex",
+      "authFile": "~/.codex-personal/auth.json"
+    },
+    {
+      "id": "codex-work",
+      "label": "Codex Work",
+      "provider": "codex",
+      "authFile": "~/.codex-work/auth.json"
+    },
+    {
+      "id": "claude-personal",
+      "label": "Claude Personal",
+      "provider": "claude",
+      "credentialsFile": "~/.claude-personal/.credentials.json"
+    },
+    {
+      "id": "claude-work",
+      "label": "Claude Work",
+      "provider": "claude",
+      "credentialsFile": "~/.claude-work/.credentials.json"
+    },
+    {
+      "id": "zai-personal",
+      "label": "Z.ai Personal",
+      "provider": "zai",
+      "tokenEnv": "ZAI_PERSONAL_API_KEY",
+      "region": "global"
+    },
+    {
+      "id": "zai-team",
+      "label": "Z.ai Team",
+      "provider": "zai",
+      "tokenEnv": "ZAI_TEAM_API_KEY",
+      "region": "china",
+      "scope": "team",
+      "organizationId": "org_replace_me",
+      "projectId": "proj_replace_me"
+    }
+  ]
+}

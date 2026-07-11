@@ -1,0 +1,25 @@
+{
+  "name": "agent-usage-matrix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "aum": "./src/cli.ts"
+  },
+  "scripts": {
+    "check": "bun run typecheck && bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "test": "bun test",
+    "usage": "bun run src/cli.ts usage",
+    "doctor": "bun run src/cli.ts doctor",
+    "validate:baseline": "bun run check && bun run doctor -- --config config.local.json",
+    "handoff": "cat HANDOFF_LOCAL_AGENT.md"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
