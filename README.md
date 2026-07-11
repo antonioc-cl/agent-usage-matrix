@@ -228,17 +228,19 @@ You can show the lowest remaining usage percentage in the macOS menu bar with [S
 1. Install SwiftBar and grant it the necessary permissions.
 2. Copy the plugin into the SwiftBar plugins folder:
    ```bash
-   cp /Users/antonio/Documents/PROYECTOS/agent-usage-matrix/scripts/agent-usage-matrix.60s.sh "$HOME/Documents/SwiftBar/"
-   chmod +x "$HOME/Documents/SwiftBar/agent-usage-matrix.60s.sh"
+   cp /Users/antonio/Documents/PROYECTOS/agent-usage-matrix/scripts/agent-usage-matrix.5m.sh "$HOME/Documents/SwiftBar/"
+   chmod +x "$HOME/Documents/SwiftBar/agent-usage-matrix.5m.sh"
    ```
 3. If the repo is not at `/Users/antonio/Documents/PROYECTOS/agent-usage-matrix`, set the environment variable:
    ```bash
    # In SwiftBar preferences, or edit the top of the plugin file
    AGENT_USAGE_MATRIX_DIR=/path/to/agent-usage-matrix
    ```
-4. SwiftBar will refresh the menu bar item every 60 seconds.
+4. SwiftBar will refresh the menu bar item every 5 minutes.
 
 The menu bar shows the lowest remaining percentage across all session/weekly windows. Click it to see every account with its session and weekly remaining usage.
+
+If you prefer a different refresh interval, rename the plugin file extension (e.g. `.5m.sh` for 5 minutes, `.10m.sh` for 10 minutes).
 
 ### Make this project public
 
